@@ -43,7 +43,7 @@ namespace OutwardChatCommandsManager.Commands
             }
 
             if (IsCheat)
-                ChatCommandsManager.HasUsedCheat = true;
+                SessionSaveState.MarkCheatUsed();
 
             try
             {

@@ -139,6 +139,25 @@ namespace OutwardChatCommandsManager.Managers
             SaveManagerStateToXml(GetCharacterXmlFilePath(character), GetChatManagerState());
         }
 
+        public void AutomaticSaveLobbyToXml()
+        {
+            try
+            {
+                if (Global.Lobby?.PlayersInLobby == null)
+                    return;
+
+                foreach (PlayerSystem system in Global.Lobby.PlayersInLobby)
+                {
+                    if (system?.ControlledCharacter != null)
+                        AutomaticSaveManagerToXml(system.ControlledCharacter);
+                }
+            }
+            catch (Exception ex)
+            {
+                OCCM.LogMessage($"ChatCommandsSerializer@AutomaticSaveLobbyToXml failed saving lobby state: {ex.Message}");
+            }
+        }
+
         public void SaveManagerStateToXml(string filePath, ChatCommandsManagerState state)
         {
             try

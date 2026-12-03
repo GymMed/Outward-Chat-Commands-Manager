@@ -1,5 +1,11 @@
 ## Changelog
 
+### Release 0.1.1 Version
+
+#### Fixed
+
+-   Fixed cheat commands to not partially corrupt saves.
+
 ### Release 0.1.0 Version
 
 #### Added

@@ -30,11 +30,9 @@ namespace OutwardChatCommandsManager.Managers
         }
 
         private static Dictionary<string, ChatCommand> _chatCommands = new();
-        private static bool _hasUsedCheat = false;
         private static ChatCommandHistory _history = new();
 
         public static Dictionary<string, ChatCommand> ChatCommands { get => _chatCommands; set => _chatCommands = value; }
-        public static bool HasUsedCheat { get => _hasUsedCheat; set => _hasUsedCheat = value; }
         public static ChatCommandHistory History { get => _history; set => _history = value; }
 
         public void RestoreHistory(List<ChatCommandInvocation> oldHistory)
